@@ -1,0 +1,264 @@
+<!-- Hero Section -->
+<section class="position-relative min-vh-100 d-flex align-items-center justify-content-center neural-bg overflow-hidden" style="padding-top: 8rem; padding-bottom: 8rem;">
+  <!-- Orbs de fondo -->
+  <div class="orb bg-primary bg-opacity-10" style="width: 600px; height: 600px; top: -10rem; left: -10rem; animation-delay: 0s;"></div>
+  <div class="orb bg-secondary bg-opacity-10" style="width: 500px; height: 500px; top: 50%; right: -5rem; animation-delay: 3s;"></div>
+  <div class="orb bg-info bg-opacity-10" style="width: 300px; height: 300px; bottom: 2.5rem; left: 33%; animation-delay: 5s;"></div>
+
+  <!-- Red neuronal derecha -->
+  <div class="position-absolute end-0 top-0 w-50 h-100 opacity-50 pe-none d-none d-lg-block">
+    <svg viewBox="0 0 600 400" class="w-100 h-100 opacity-50" aria-hidden="true">
+      <g *ngFor="let p of [[80, 80], [80, 200], [80, 320], [240, 40], [240, 140], [240, 240], [240, 340], [400, 80], [400, 200], [400, 320], [540, 120], [540, 200], [540, 280]]">
+        <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r="6" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.8" />
+        <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r="2" fill="#3b82f6" opacity="0.9" />
+      </g>
+      <line *ngFor="let l of [[80,80,240,40],[80,80,240,140],[80,200,240,140],[80,200,240,240],[80,320,240,240],[80,320,240,340],[240,40,400,80],[240,140,400,80],[240,140,400,200],[240,240,400,200],[240,240,400,320],[240,340,400,320],[400,80,540,120],[400,80,540,200],[400,200,540,200],[400,200,540,280],[400,320,540,280]]" [attr.x1]="l[0]" [attr.y1]="l[1]" [attr.x2]="l[2]" [attr.y2]="l[3]" stroke="#3b82f6" stroke-width="0.6" opacity="0.35" />
+      <!-- Pulsos animados -->
+      <circle r="3" fill="#22d3ee" opacity="0.8">
+        <animateMotion dur="2s" repeatCount="indefinite">
+          <mpath href="#path0" />
+        </animateMotion>
+      </circle>
+      <circle r="3" fill="#22d3ee" opacity="0.8">
+        <animateMotion dur="2.7s" repeatCount="indefinite">
+          <mpath href="#path1" />
+        </animateMotion>
+      </circle>
+      <circle r="3" fill="#22d3ee" opacity="0.8">
+        <animateMotion dur="3.4s" repeatCount="indefinite">
+          <mpath href="#path2" />
+        </animateMotion>
+      </circle>
+      <path id="path0" d="M80,80 L240,140" fill="none" />
+      <path id="path1" d="M240,240 L400,200" fill="none" />
+      <path id="path2" d="M400,80 L540,200" fill="none" />
+    </svg>
+  </div>
+
+  <!-- Contenido -->
+  <div class="position-relative z-1 container px-4 px-sm-5">
+    <div class="max-w-3xl" style="max-width: 48rem;">
+      <!-- Terminal badge -->
+      <div class="animate-fade-up d-inline-flex align-items-center gap-2 px-3 py-2 rounded bg-white bg-opacity-10 border border-white border-opacity-10 mb-4" style="animation-fill-mode: forwards;">
+        <span class="text-primary opacity-75 mono">$</span>
+        <span class="text-light mono">{{ settings().team_name }} — {{ settings().master_degree_name }}</span>
+        <span class="d-inline-block bg-info bg-opacity-75 rounded-sm animate-pulse" style="width: 6px; height: 12px;"></span>
+      </div>
+
+      <!-- Heading principal -->
+      <div class="animate-fade-up delay-100 mb-4" style="animation-fill-mode: forwards;">
+        <h1 class="display-4 fw-bold lh-sm text-white">
+          <span>Investigación en</span><br />
+          <span class="gradient-text">Inteligencia</span><br />
+          <span class="gradient-text">Artificial</span>
+        </h1>
+      </div>
+
+      <!-- Subtítulo -->
+      <div class="animate-fade-up delay-200 mb-5" style="animation-fill-mode: forwards;">
+        <p class="fs-5 text-secondary mb-3" style="max-width: 36rem;">
+          {{ settings().slogan || "Innovando el futuro con Inteligencia Artificial" }}
+        </p>
+        <p *ngIf="settings().about" class="small text-secondary opacity-75" style="max-width: 32rem;">
+          {{ truncate(settings().about || '', 180) }}
+        </p>
+      </div>
+
+      <!-- CTAs -->
+      <div class="animate-fade-up delay-300 d-flex flex-wrap gap-3 mb-5" style="animation-fill-mode: forwards;">
+        <a routerLink="/equipo" class="btn btn-primary btn-lg d-flex align-items-center gap-2 px-4 shadow">
+          Conocer el Equipo <i class="bi bi-arrow-right"></i>
+        </a>
+        <a routerLink="/proyectos" class="btn btn-outline-light border-opacity-25 btn-lg d-flex align-items-center gap-2 px-4 bg-white bg-opacity-10">
+          Ver Proyectos <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+
+      <!-- Meta-info -->
+      <div class="animate-fade-up delay-400 d-flex flex-wrap gap-4 text-secondary small" style="animation-fill-mode: forwards;">
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle bg-primary" style="width: 4px; height: 4px;"></div>
+          <span><span class="opacity-50">Universidad: </span>{{ settings().university }}</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle bg-primary" style="width: 4px; height: 4px;"></div>
+          <span><span class="opacity-50">Programa: </span>{{ settings().master_degree_name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="position-absolute bottom-0 start-0 end-0 shimmer-line"></div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 container">
+  <div class="row g-4">
+    <div class="col-6 col-lg-3">
+      <a routerLink="/equipo" class="text-decoration-none bento-card rounded-4 border border-secondary bg-card p-4 d-flex flex-column justify-content-between h-100 group">
+        <div class="d-flex align-items-start justify-content-between mb-4">
+          <div class="rounded bg-primary bg-opacity-10 border border-primary border-opacity-25 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+            <i class="bi bi-people-fill text-primary"></i>
+          </div>
+          <i class="bi bi-chevron-right text-secondary"></i>
+        </div>
+        <div>
+          <p class="fs-2 fw-bold stat-number gradient-text mb-0">{{ profiles().length || "—" }}</p>
+          <p class="small text-secondary mb-0">Integrantes</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <a routerLink="/proyectos" class="text-decoration-none bento-card rounded-4 border border-secondary bg-card p-4 d-flex flex-column justify-content-between h-100 group">
+        <div class="d-flex align-items-start justify-content-between mb-4">
+          <div class="rounded bg-info bg-opacity-10 border border-info border-opacity-25 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+            <i class="bi bi-folder2-open text-info"></i>
+          </div>
+          <i class="bi bi-chevron-right text-secondary"></i>
+        </div>
+        <div>
+          <p class="fs-2 fw-bold stat-number gradient-text mb-0">{{ projects().length || "—" }}</p>
+          <p class="small text-secondary mb-0">Proyectos</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <a routerLink="/lineas-investigacion" class="text-decoration-none bento-card rounded-4 border border-secondary bg-card p-4 d-flex flex-column justify-content-between h-100 group">
+        <div class="d-flex align-items-start justify-content-between mb-4">
+          <div class="rounded bg-warning bg-opacity-10 border border-warning border-opacity-25 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+            <i class="bi bi-bezier2 text-warning"></i>
+          </div>
+          <i class="bi bi-chevron-right text-secondary"></i>
+        </div>
+        <div>
+          <p class="fs-2 fw-bold stat-number gradient-text mb-0">{{ researchLines().length || "—" }}</p>
+          <p class="small text-secondary mb-0">Líneas I+D</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <a routerLink="/contacto" class="text-decoration-none bento-card rounded-4 border border-primary border-opacity-25 bg-primary bg-opacity-10 p-4 d-flex flex-column justify-content-between h-100 group">
+        <div class="rounded bg-primary bg-opacity-25 border border-primary border-opacity-50 d-flex align-items-center justify-content-center mb-4" style="width: 40px; height: 40px;">
+          <i class="bi bi-activity text-primary"></i>
+        </div>
+        <div>
+          <p class="fw-semibold text-white mb-1">Colabora con nosotros</p>
+          <p class="small text-primary mb-0 d-flex align-items-center gap-1">Contáctanos <i class="bi bi-arrow-right"></i></p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Research Lines -->
+<section *ngIf="researchLines().length > 0" class="py-5 position-relative">
+  <div class="position-absolute top-0 start-0 end-0 bottom-0 dot-pattern opacity-50 pe-none"></div>
+  <div class="container position-relative">
+    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-end justify-content-between gap-4 mb-5">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="bg-primary" style="height: 1px; width: 24px;"></div>
+          <span class="small fw-semibold text-uppercase tracking-widest text-primary">I + D</span>
+        </div>
+        <h2 class="display-6 fw-bold text-white mb-0">Líneas de<br><span class="gradient-text">Investigación</span></h2>
+      </div>
+      <a routerLink="/lineas-investigacion" class="btn btn-outline-light border-opacity-25 bg-white bg-opacity-10 btn-sm d-flex align-items-center gap-1">
+        Ver todas <i class="bi bi-arrow-up-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let line of researchLines().slice(0, 6); let i = index">
+        <div class="bento-card rounded-4 border border-secondary bg-card p-4 h-100 d-flex flex-column">
+          <div class="rounded mb-3 d-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="width: 40px; height: 40px;">
+            <i class="bi bi-diagram-3-fill fs-5"></i>
+          </div>
+          <h5 class="fw-semibold text-white mb-2">{{ line.name }}</h5>
+          <p class="small text-secondary mb-4 flex-grow-1">{{ truncate(line.description, 110) }}</p>
+          <div class="d-flex flex-wrap gap-1">
+            <span *ngFor="let tech of line.technologies.slice(0, 3)" class="badge bg-white bg-opacity-10 border border-white border-opacity-25 text-secondary fw-normal">
+              {{ tech }}
+            </span>
+            <span *ngIf="line.technologies.length > 3" class="badge bg-white bg-opacity-10 border border-white border-opacity-25 text-secondary fw-normal">
+              +{{ line.technologies.length - 3 }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proyectos -->
+<section *ngIf="projects().length > 0" class="py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-end justify-content-between gap-4 mb-5">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="bg-info" style="height: 1px; width: 24px;"></div>
+          <span class="small fw-semibold text-uppercase tracking-widest text-info">Portafolio</span>
+        </div>
+        <h2 class="display-6 fw-bold text-white mb-0">Proyectos<br><span class="gradient-text">en desarrollo</span></h2>
+      </div>
+      <a routerLink="/proyectos" class="btn btn-outline-light border-opacity-25 bg-white bg-opacity-10 btn-sm d-flex align-items-center gap-1">
+        Ver todos <i class="bi bi-arrow-up-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let project of projects()">
+        <div class="bento-card rounded-4 border border-secondary bg-card overflow-hidden h-100 d-flex flex-column">
+          <div class="position-relative bg-dark" style="height: 160px;">
+            <img *ngIf="project.image_url" [src]="project.image_url" class="w-100 h-100 object-fit-cover" [alt]="project.name">
+            <div *ngIf="!project.image_url" class="d-flex align-items-center justify-content-center h-100 text-secondary bg-black bg-opacity-25">
+              <i class="bi bi-folder2-open fs-1 opacity-25"></i>
+            </div>
+            <span class="position-absolute top-0 end-0 m-3 badge rounded-pill border" [ngClass]="PROJECT_STATUS_COLORS[project.status]">
+              {{ PROJECT_STATUS_LABELS[project.status] }}
+            </span>
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1 gap-3">
+            <h5 class="fw-semibold text-white mb-0">{{ project.name }}</h5>
+            <p class="small text-secondary flex-grow-1 mb-0">{{ truncate(project.description, 100) }}</p>
+            <div class="d-flex flex-wrap gap-1">
+              <span *ngFor="let tech of project.technologies.slice(0, 3)" class="badge bg-white bg-opacity-10 border border-white border-opacity-25 text-secondary fw-normal">
+                {{ tech }}
+              </span>
+            </div>
+            <a *ngIf="project.project_url" [href]="getExternalUrl(project.project_url)" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none small d-flex align-items-center gap-1 mt-2">
+              <i class="bi bi-box-arrow-up-right"></i> Visitar proyecto
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final -->
+<section class="py-5 position-relative overflow-hidden" style="margin-top: 5rem; margin-bottom: 5rem;">
+  <div class="position-absolute top-50 start-50 translate-middle bg-primary bg-opacity-10 rounded-circle pe-none" style="width: 600px; height: 300px; filter: blur(60px);"></div>
+  <div class="container position-relative text-center max-w-3xl" style="max-width: 48rem;">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-white bg-opacity-10 border border-white border-opacity-10 text-secondary small mb-4">
+      <span class="rounded-circle bg-success animate-pulse" style="width: 6px; height: 6px;"></span>
+      Disponibles para colaboraciones
+    </div>
+    <h2 class="display-5 fw-bold text-white mb-4">
+      ¿Listo para colaborar<br><span class="gradient-text">con SKYNET?</span>
+    </h2>
+    <p class="lead text-secondary mb-5 mx-auto" style="max-width: 32rem;">
+      Estamos abiertos a proyectos de investigación, asesorías académicas y colaboraciones tecnológicas.
+    </p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a routerLink="/contacto" class="btn btn-primary btn-lg d-flex align-items-center gap-2 shadow">
+        Enviar mensaje <i class="bi bi-arrow-right"></i>
+      </a>
+      <a routerLink="/equipo" class="btn btn-outline-light border-opacity-25 bg-white bg-opacity-10 btn-lg">
+        Ver el equipo
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+<div class="container py-5" style="max-width: 1200px;">
+  <!-- Section Header -->
+  <div class="text-center mb-5 mt-4">
+    <span class="text-info fw-bold text-uppercase tracking-widest small d-block mb-2">Portafolio</span>
+    <h1 class="display-5 fw-bold text-white mb-3">Proyectos</h1>
+    <p class="text-secondary mx-auto" style="max-width: 600px;">Soluciones tecnológicas innovadoras desarrolladas por el equipo SKYNET.</p>
+  </div>
+
+  <div *ngIf="isLoading()" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div *ngIf="!isLoading() && projects().length === 0" class="text-center py-5">
+    <div class="rounded-circle bg-secondary bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+      <i class="bi bi-folder2-open fs-1 text-secondary"></i>
+    </div>
+    <h3 class="fw-bold text-white mb-2">No hay proyectos registrados</h3>
+    <p class="text-secondary">Los proyectos del equipo aparecerán aquí una vez que sean registrados en el sistema.</p>
+  </div>
+
+  <div *ngIf="!isLoading() && projects().length > 0">
+    <!-- Status Filter Summary -->
+    <div class="d-flex flex-wrap gap-3 mb-5 justify-content-center">
+      <ng-container *ngFor="let status of statusList">
+        <div *ngIf="getCount(status) > 0" class="d-flex align-items-center gap-2 px-3 py-2 rounded-pill border small fw-medium" [ngClass]="PROJECT_STATUS_COLORS[status]">
+          <span>{{ PROJECT_STATUS_LABELS[status] }}</span>
+          <span class="opacity-75">({{ getCount(status) }})</span>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Grid -->
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let project of projects()">
+        <div class="card h-100 bg-card border-secondary border-opacity-25 rounded-4 overflow-hidden card-hover text-white">
+          <div class="position-relative bg-dark" style="height: 180px;">
+            <img *ngIf="project.image_url" [src]="project.image_url" class="w-100 h-100 object-fit-cover" [alt]="project.name">
+            <div *ngIf="!project.image_url" class="d-flex align-items-center justify-content-center h-100 bg-info bg-opacity-10 text-info">
+              <i class="bi bi-folder2-open display-4 opacity-50"></i>
+            </div>
+          </div>
+          
+          <div class="card-body p-4 d-flex flex-column gap-3">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h5 class="card-title fw-bold mb-0">{{ project.name }}</h5>
+              <span class="badge rounded-pill border fw-normal shrink-0" [ngClass]="PROJECT_STATUS_COLORS[project.status]">
+                {{ PROJECT_STATUS_LABELS[project.status] }}
+              </span>
+            </div>
+            
+            <p class="card-text text-secondary small mb-2 flex-grow-1">
+              {{ truncate(project.description, 130) }}
+            </p>
+            
+            <div *ngIf="project.technologies?.length" class="d-flex flex-wrap gap-1 mb-2">
+              <span *ngFor="let tech of project.technologies.slice(0, 4)" class="badge bg-transparent border border-secondary text-secondary fw-normal">
+                {{ tech }}
+              </span>
+              <span *ngIf="project.technologies.length > 4" class="text-secondary small ms-1 align-self-center">
+                +{{ project.technologies.length - 4 }}
+              </span>
+            </div>
+            
+            <a *ngIf="project.project_url" [href]="getExternalUrl(project.project_url)" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm w-100 d-flex justify-content-center align-items-center gap-2 mt-auto">
+              <i class="bi bi-box-arrow-up-right"></i> Visitar Proyecto
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

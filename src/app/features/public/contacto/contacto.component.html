@@ -1,0 +1,99 @@
+<div class="container py-5" style="max-width: 1000px;">
+  <!-- Section Header -->
+  <div class="text-center mb-5 mt-4">
+    <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+      <div class="bg-primary" style="height: 1px; width: 32px;"></div>
+      <span class="text-primary fw-bold text-uppercase tracking-widest small">Contacto</span>
+      <div class="bg-primary" style="height: 1px; width: 32px;"></div>
+    </div>
+    <h1 class="display-5 fw-bold text-white mb-3">Escríbenos</h1>
+    <p class="text-secondary mx-auto" style="max-width: 600px;">
+      ¿Tienes una propuesta de colaboración, consulta académica o simplemente quieres conocer más del equipo? Estamos aquí.
+    </p>
+  </div>
+
+  <div class="row gap-5 gap-md-0">
+    <!-- Info -->
+    <div class="col-md-5">
+      <div class="d-flex flex-column gap-4">
+        <div class="d-flex align-items-start gap-3">
+          <div class="rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 d-flex align-items-center justify-content-center shrink-0" style="width: 48px; height: 48px;">
+            <i class="bi bi-envelope-fill text-primary fs-5"></i>
+          </div>
+          <div>
+            <h6 class="text-white fw-bold mb-1">Correo Electrónico</h6>
+            <p class="text-secondary small mb-0">Respondemos en menos de 48 horas hábiles.</p>
+          </div>
+        </div>
+        
+        <div class="d-flex align-items-start gap-3">
+          <div class="rounded-3 bg-info bg-opacity-10 border border-info border-opacity-25 d-flex align-items-center justify-content-center shrink-0" style="width: 48px; height: 48px;">
+            <i class="bi bi-chat-left-text-fill text-info fs-5"></i>
+          </div>
+          <div>
+            <h6 class="text-white fw-bold mb-1">Formulario de Contacto</h6>
+            <p class="text-secondary small mb-0">Llena el formulario y nos pondremos en contacto contigo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="col-md-7">
+      <div class="card bg-card border-secondary border-opacity-25 rounded-4 shadow-sm text-white">
+        <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-4 pb-3">
+          <h5 class="card-title fw-bold mb-1">Enviar mensaje</h5>
+          <p class="card-subtitle text-secondary small">Todos los campos son requeridos.</p>
+        </div>
+        
+        <div class="card-body p-4">
+          <div *ngIf="isSent" class="text-center py-4">
+            <div class="rounded-circle bg-success bg-opacity-10 border border-success border-opacity-25 d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
+              <i class="bi bi-send-check-fill text-success fs-2"></i>
+            </div>
+            <h5 class="fw-bold mb-2">¡Mensaje enviado!</h5>
+            <p class="text-secondary small mb-4">Gracias por contactarnos. Nos pondremos en comunicación pronto.</p>
+            <button class="btn btn-outline-secondary btn-sm" (click)="resetForm()">Enviar otro mensaje</button>
+          </div>
+
+          <form *ngIf="!isSent" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            
+            <div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger border-opacity-25 text-danger small py-2 mb-4">
+              {{ errorMessage }}
+            </div>
+
+            <div class="mb-3">
+              <label for="name" class="form-label small fw-medium">Nombre completo</label>
+              <input type="text" id="name" class="form-control bg-dark text-white border-secondary border-opacity-50" formControlName="name" placeholder="Tu nombre">
+              <div *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched" class="text-danger small mt-1">
+                El nombre es requerido.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label small fw-medium">Correo electrónico</label>
+              <input type="email" id="email" class="form-control bg-dark text-white border-secondary border-opacity-50" formControlName="email" placeholder="tu@correo.com">
+              <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="text-danger small mt-1">
+                Ingresa un correo electrónico válido.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="message" class="form-label small fw-medium">Mensaje</label>
+              <textarea id="message" rows="5" class="form-control bg-dark text-white border-secondary border-opacity-50" formControlName="message" placeholder="Escribe tu mensaje aquí..."></textarea>
+              <div *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched" class="text-danger small mt-1">
+                El mensaje es requerido.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 d-flex justify-content-center align-items-center gap-2" [disabled]="isLoading">
+              <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              {{ isLoading ? 'Enviando...' : 'Enviar mensaje' }}
+              <i *ngIf="!isLoading" class="bi bi-send-fill"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

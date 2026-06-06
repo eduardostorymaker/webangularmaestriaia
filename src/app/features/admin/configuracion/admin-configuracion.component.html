@@ -1,0 +1,115 @@
+<div class="container-fluid" style="max-width: 800px;">
+  <div class="mb-4">
+    <h1 class="fs-4 fw-bold text-white mb-1">Configuración General</h1>
+    <p class="text-secondary small">Información institucional del equipo SKYNET.</p>
+  </div>
+
+  <div *ngIf="isLoading" class="py-5 text-center">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <form *ngIf="!isLoading" [formGroup]="configForm" (ngSubmit)="onSubmit()" class="d-flex flex-column gap-4">
+    
+    <div *ngIf="successMessage" class="alert alert-success bg-success bg-opacity-10 border-success border-opacity-25 text-success small py-2 mb-0">
+      <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+    </div>
+    
+    <div *ngIf="errorMessage" class="alert alert-danger bg-danger bg-opacity-10 border-danger border-opacity-25 text-danger small py-2 mb-0">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+    </div>
+
+    <!-- Identidad -->
+    <div class="card bg-card border-secondary border-opacity-25 rounded-3 text-white">
+      <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-3 pb-2">
+        <h6 class="fw-bold mb-1">Identidad del equipo</h6>
+        <p class="text-secondary small mb-0">Datos básicos visibles en el sitio.</p>
+      </div>
+      <div class="card-body p-3">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-medium text-secondary mb-1">Nombre del equipo</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="team_name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-medium text-secondary mb-1">Correo institucional</label>
+            <input type="email" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="contact_email">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Slogan</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="slogan" placeholder="Innovando el futuro con IA">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Institución -->
+    <div class="card bg-card border-secondary border-opacity-25 rounded-3 text-white">
+      <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-3 pb-2">
+        <h6 class="fw-bold mb-0">Institución</h6>
+      </div>
+      <div class="card-body p-3">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Universidad</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="university">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Nombre de la maestría</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="master_degree_name">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="card bg-card border-secondary border-opacity-25 rounded-3 text-white">
+      <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-3 pb-2">
+        <h6 class="fw-bold mb-0">Contenido del sitio</h6>
+      </div>
+      <div class="card-body p-3">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Sobre el equipo</label>
+            <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="3" formControlName="about" placeholder="Descripción general del equipo..."></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Historia</label>
+            <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="3" formControlName="history" placeholder="Historia y contexto del equipo..."></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Objetivos</label>
+            <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="3" formControlName="objectives" placeholder="Objetivos del equipo..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div class="card bg-card border-secondary border-opacity-25 rounded-3 text-white mb-3">
+      <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-3 pb-2">
+        <h6 class="fw-bold mb-0">Misión y Visión</h6>
+      </div>
+      <div class="card-body p-3">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Misión</label>
+            <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="3" formControlName="mission" placeholder="Misión del equipo..."></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Visión</label>
+            <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="3" formControlName="vision" placeholder="Visión del equipo..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2" [disabled]="isSaving">
+        <span *ngIf="isSaving" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <i *ngIf="!isSaving" class="bi bi-floppy"></i>
+        {{ isSaving ? 'Guardando...' : 'Guardar configuración' }}
+      </button>
+    </div>
+
+  </form>
+</div>

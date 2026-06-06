@@ -1,0 +1,57 @@
+<div class="container py-5" style="max-width: 1200px;">
+  <!-- Section Header -->
+  <div class="text-center mb-5 mt-4">
+    <span class="text-primary fw-bold text-uppercase tracking-widest small d-block mb-2">Investigación</span>
+    <h1 class="display-5 fw-bold text-white mb-3">Líneas de Investigación</h1>
+    <p class="text-secondary mx-auto" style="max-width: 700px;">Áreas de especialización donde el equipo SKYNET desarrolla conocimiento, innovación y soluciones tecnológicas de vanguardia.</p>
+  </div>
+
+  <div *ngIf="isLoading()" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div *ngIf="!isLoading() && lines().length === 0" class="text-center py-5">
+    <div class="rounded-circle bg-secondary bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+      <i class="bi bi-book fs-1 text-secondary"></i>
+    </div>
+    <h3 class="fw-bold text-white mb-2">No hay líneas de investigación registradas</h3>
+    <p class="text-secondary">Las líneas de investigación del equipo aparecerán aquí una vez que sean configuradas.</p>
+  </div>
+
+  <div *ngIf="!isLoading() && lines().length > 0" class="row g-4">
+    <div class="col-md-6" *ngFor="let line of lines()">
+      <div class="card h-100 bg-card border-secondary border-opacity-25 rounded-4 card-hover text-white">
+        <div class="card-body p-4 p-md-5 d-flex flex-column">
+          
+          <div class="d-flex align-items-start gap-4 mb-4">
+            <div class="rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 d-flex align-items-center justify-content-center shrink-0 transition" style="width: 48px; height: 48px;">
+              <i class="bi bi-diagram-3-fill text-primary fs-4"></i>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-0">{{ line.name }}</h4>
+            </div>
+          </div>
+          
+          <div class="flex-grow-1 d-flex flex-column gap-4">
+            <p class="card-text text-secondary mb-0">{{ line.description }}</p>
+            
+            <div *ngIf="line.objectives">
+              <h6 class="text-white text-opacity-75 small fw-bold text-uppercase tracking-wide mb-2">Objetivos</h6>
+              <p class="text-secondary small mb-0">{{ line.objectives }}</p>
+            </div>
+            
+            <div *ngIf="line.technologies?.length">
+              <h6 class="text-white text-opacity-75 small fw-bold text-uppercase tracking-wide mb-2">Tecnologías</h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span *ngFor="let tech of line.technologies" class="badge bg-transparent border border-secondary text-secondary fw-normal px-2 py-1">
+                  {{ tech }}
+                </span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

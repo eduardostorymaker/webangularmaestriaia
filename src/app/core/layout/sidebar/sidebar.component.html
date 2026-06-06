@@ -1,0 +1,38 @@
+<aside class="d-none d-md-flex flex-column border-end border-secondary border-opacity-25 bg-card position-fixed top-0 start-0 h-100 z-3" style="width: 240px; background-color: rgba(13, 13, 18, 0.95);">
+  <div class="p-3 border-bottom border-secondary border-opacity-25">
+    <a routerLink="/admin" class="d-flex align-items-center gap-2 text-decoration-none">
+      <div class="rounded bg-gradient bg-primary d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+        <i class="bi bi-cpu text-white small"></i>
+      </div>
+      <span class="fw-bold small gradient-text">SKYNET Admin</span>
+    </a>
+  </div>
+
+  <nav class="flex-grow-1 p-2 overflow-y-auto">
+    <ul class="nav flex-column gap-1">
+      <li class="nav-item" *ngFor="let item of navItems">
+        <a [routerLink]="item.href" routerLinkActive="bg-secondary bg-opacity-25 text-white" [routerLinkActiveOptions]="{exact: item.href === '/admin'}" class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded text-secondary hover-text-white transition small">
+          <i class="bi {{ item.icon }} fs-6"></i>
+          {{ item.label }}
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="p-3 border-top border-secondary border-opacity-25 d-flex flex-column gap-2">
+    <div class="px-2 pb-1">
+      <p class="small text-secondary mb-0 text-truncate" style="font-size: 0.75rem;">{{ userEmail() || 'Cargando...' }}</p>
+    </div>
+    
+    <button (click)="signOut()" class="btn btn-link text-decoration-none d-flex align-items-center gap-3 px-3 py-2 rounded text-secondary hover-text-white text-start transition small">
+      <i class="bi bi-box-arrow-left fs-6"></i>
+      Cerrar sesión
+    </button>
+    
+    <hr class="border-secondary border-opacity-50 my-1">
+    
+    <a routerLink="/" target="_blank" class="btn btn-sm btn-outline-secondary w-100 d-flex justify-content-start align-items-center gap-2 border-opacity-25">
+      <i class="bi bi-globe"></i> Ver sitio público
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,36 @@
+<div class="d-flex min-vh-100 bg-background text-foreground">
+  
+  <app-sidebar></app-sidebar>
+
+  <div class="flex-grow-1 d-flex flex-column min-vh-100" style="margin-left: 240px;">
+    
+    <!-- Mobile header (hidden on md and up) -->
+    <header class="d-md-none d-flex align-items-center justify-content-between px-3 border-bottom border-secondary border-opacity-25 bg-card sticky-top z-2" style="height: 56px;">
+      <a routerLink="/admin" class="d-flex align-items-center gap-2 text-decoration-none">
+        <div class="rounded bg-gradient bg-primary d-flex align-items-center justify-content-center" style="width: 24px; height: 24px;">
+          <i class="bi bi-cpu text-white" style="font-size: 0.75rem;"></i>
+        </div>
+        <span class="fw-bold small gradient-text">Admin</span>
+      </a>
+      
+      <div class="d-flex gap-1">
+        <a routerLink="/admin" class="p-2 rounded text-secondary hover-text-white hover-bg-secondary transition"><i class="bi bi-grid-1x2"></i></a>
+        <a routerLink="/admin/integrantes" class="p-2 rounded text-secondary hover-text-white hover-bg-secondary transition"><i class="bi bi-people"></i></a>
+        <a routerLink="/admin/proyectos" class="p-2 rounded text-secondary hover-text-white hover-bg-secondary transition"><i class="bi bi-folder2-open"></i></a>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 p-3 p-md-4 p-lg-5">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile media query to adjust margin-left -->
+<style>
+  @media (max-width: 767.98px) {
+    .flex-grow-1 {
+      margin-left: 0 !important;
+    }
+  }
+</style>

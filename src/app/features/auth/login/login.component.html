@@ -1,0 +1,58 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-background px-4 position-relative overflow-hidden neural-bg">
+  <div class="position-absolute rounded-circle bg-primary bg-opacity-10 pointer-events-none" style="width: 300px; height: 300px; top: 20%; left: 20%; filter: blur(80px);"></div>
+  <div class="position-absolute rounded-circle bg-info bg-opacity-10 pointer-events-none" style="width: 300px; height: 300px; bottom: 20%; right: 20%; filter: blur(80px);"></div>
+
+  <div class="w-100 position-relative z-1" style="max-width: 400px;">
+    <div class="text-center mb-5 space-y-2">
+      <div class="d-flex justify-content-center mb-3">
+        <div class="rounded-4 bg-gradient d-flex align-items-center justify-content-center bg-primary" style="width: 56px; height: 56px;">
+          <i class="bi bi-cpu text-white fs-3"></i>
+        </div>
+      </div>
+      <h1 class="fs-3 fw-bold gradient-text mb-1">SKYNET</h1>
+      <p class="text-secondary small">Portal Administrativo</p>
+    </div>
+
+    <div class="card bg-card border-secondary border-opacity-25 shadow-lg rounded-4 text-white">
+      <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-4 pb-3">
+        <h5 class="card-title fw-bold mb-1">Iniciar sesión</h5>
+        <p class="card-subtitle text-secondary small">Acceso exclusivo para administradores.</p>
+      </div>
+      
+      <div class="card-body p-4">
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          
+          <div *ngIf="errorMessage()" class="alert alert-danger bg-danger bg-opacity-10 border-danger border-opacity-25 text-danger small py-2 mb-4">
+            {{ errorMessage() }}
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label small fw-medium text-secondary">Correo electrónico</label>
+            <input type="email" id="email" class="form-control bg-dark text-white border-secondary border-opacity-50" formControlName="email" placeholder="admin@skynet.mx">
+            <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="text-danger small mt-1">
+              Ingresa un correo electrónico válido.
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label small fw-medium text-secondary">Contraseña</label>
+            <div class="position-relative">
+              <input [type]="showPassword() ? 'text' : 'password'" id="password" class="form-control bg-dark text-white border-secondary border-opacity-50 pe-5" formControlName="password" placeholder="••••••••">
+              <button type="button" class="btn border-0 position-absolute end-0 top-50 translate-middle-y text-secondary" (click)="togglePasswordVisibility()" aria-label="Mostrar contraseña">
+                <i class="bi" [ngClass]="showPassword() ? 'bi-eye-slash' : 'bi-eye'"></i>
+              </button>
+            </div>
+            <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="text-danger small mt-1">
+              La contraseña es requerida.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading()">
+            <span *ngIf="isLoading()" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            {{ isLoading() ? 'Iniciando sesión...' : 'Iniciar sesión' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

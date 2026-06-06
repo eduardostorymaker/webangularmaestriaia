@@ -1,0 +1,116 @@
+<div class="container-fluid" style="max-width: 1200px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="fs-4 fw-bold text-white mb-1">Líneas de Investigación</h1>
+      <p class="text-secondary small mb-0">{{ lines().length }} línea(s) registrada(s).</p>
+    </div>
+    <button class="btn btn-primary btn-sm d-flex align-items-center gap-2" (click)="openCreate()">
+      <i class="bi bi-plus-lg"></i> Nueva línea
+    </button>
+  </div>
+
+  <div *ngIf="isLoading()" class="py-5 text-center">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div *ngIf="!isLoading() && lines().length === 0" class="text-center py-5 bg-card border border-secondary border-opacity-25 rounded-4 mt-4 text-white">
+    <div class="rounded-circle bg-secondary bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
+      <i class="bi bi-bezier2 text-secondary fs-3"></i>
+    </div>
+    <h5 class="fw-bold mb-2">No hay líneas</h5>
+    <p class="text-secondary small mb-4">Registra la primera línea de investigación.</p>
+    <button class="btn btn-outline-primary btn-sm" (click)="openCreate()">Agregar</button>
+  </div>
+
+  <div *ngIf="!isLoading() && lines().length > 0" class="card bg-card border-secondary border-opacity-25 rounded-3 overflow-hidden text-white">
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle mb-0" style="background-color: transparent;">
+        <thead class="border-bottom border-secondary border-opacity-50">
+          <tr>
+            <th class="fw-medium small text-secondary py-3 px-4">Nombre</th>
+            <th class="fw-medium small text-secondary py-3 d-none d-md-table-cell">Tecnologías</th>
+            <th class="fw-medium small text-secondary py-3">Estado</th>
+            <th class="fw-medium small text-secondary py-3 text-end px-4">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let line of lines()" class="border-bottom border-secondary border-opacity-25">
+            <td class="px-4 py-3">
+              <p class="fw-medium small mb-0">{{ line.name }}</p>
+              <p class="text-secondary small text-truncate mb-0" style="max-width: 200px; font-size: 0.75rem;">{{ line.description }}</p>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <div class="d-flex flex-wrap gap-1">
+                <span *ngFor="let t of line.technologies.slice(0, 2)" class="badge border border-secondary text-secondary bg-transparent fw-normal" style="font-size: 0.7rem;">{{ t }}</span>
+                <span *ngIf="line.technologies.length > 2" class="text-secondary" style="font-size: 0.7rem;">+{{ line.technologies.length - 2 }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" role="switch" [checked]="line.active" (change)="toggleActive(line, $event)">
+              </div>
+            </td>
+            <td class="px-4 py-3 text-end">
+              <div class="d-flex gap-2 justify-content-end">
+                <button class="btn btn-sm btn-link text-secondary p-0" (click)="openEdit(line)"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-link text-danger p-0" (click)="deleteLine(line)"><i class="bi bi-trash3"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Overlay -->
+<div *ngIf="showModal()" class="position-fixed top-0 start-0 w-100 h-100 z-3 d-flex align-items-center justify-content-center" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
+  <div class="card bg-card border-secondary border-opacity-25 rounded-4 shadow-lg text-white w-100" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+    <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-4 pb-3 d-flex justify-content-between align-items-center sticky-top bg-card z-2">
+      <h5 class="fw-bold mb-0">{{ editingLine() ? 'Editar línea' : 'Nueva línea de investigación' }}</h5>
+      <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+    </div>
+    
+    <div class="card-body p-4">
+      <form [formGroup]="lineForm" (ngSubmit)="onSubmit()" class="d-flex flex-column gap-4">
+
+        <div class="space-y-1">
+          <label class="form-label small fw-medium text-secondary mb-1">Nombre</label>
+          <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="name" placeholder="Inteligencia Artificial">
+        </div>
+
+        <div class="space-y-1">
+          <label class="form-label small fw-medium text-secondary mb-1">Descripción</label>
+          <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="2" formControlName="description" placeholder="Descripción de la línea..."></textarea>
+        </div>
+
+        <div class="space-y-1">
+          <label class="form-label small fw-medium text-secondary mb-1">Objetivos</label>
+          <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="2" formControlName="objectives" placeholder="Objetivos de investigación..."></textarea>
+        </div>
+
+        <div class="space-y-1">
+          <label class="form-label small fw-medium text-secondary mb-1">Tecnologías <span class="fw-normal" style="font-size: 0.7rem;">(separadas por coma)</span></label>
+          <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="technologies" placeholder="Python, TensorFlow, PyTorch">
+        </div>
+
+        <div class="space-y-1">
+          <label class="form-label small fw-medium text-secondary mb-1">Icono de Bootstrap <span class="fw-normal" style="font-size: 0.7rem;">(ej. bi-brain, bi-cloud)</span></label>
+          <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="icon" placeholder="bi-brain">
+        </div>
+
+        <div class="form-check form-switch mt-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="activeSwitch" formControlName="active">
+          <label class="form-check-label text-secondary small" for="activeSwitch">Visible en el sitio</label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-2 pt-3 border-top border-secondary border-opacity-25">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
+            {{ isSaving() ? 'Guardando...' : (editingLine() ? 'Actualizar' : 'Crear') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

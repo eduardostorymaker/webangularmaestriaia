@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top glass border-bottom border-secondary border-opacity-25" style="z-index: 1040;">
+  <div class="container-fluid" style="max-width: 1280px; padding-left: 1.5rem; padding-right: 1.5rem;">
+    
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <div class="rounded bg-gradient-to-br from-primary to-cyan d-flex align-items-center justify-content-center shadow-sm" style="width: 28px; height: 28px; background: linear-gradient(to bottom right, var(--primary), var(--cyan)); box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);">
+        <i class="bi bi-cpu text-white" style="font-size: 14px;"></i>
+      </div>
+      <span class="fw-bold tracking-tight" style="font-size: 0.875rem;">
+        <span class="gradient-text">SKYNET</span>
+      </span>
+    </a>
+    
+    <button class="navbar-toggler border-0 p-1" type="button" (click)="toggleMenu()"
+            [attr.aria-expanded]="isMenuOpen" aria-label="Toggle navigation" style="box-shadow: none;">
+      <i class="bi" [ngClass]="isMenuOpen ? 'bi-x-lg' : 'bi-list'" style="font-size: 1.25rem;"></i>
+    </button>
+    
+    <div class="collapse navbar-collapse justify-content-center" [class.show]="isMenuOpen">
+      <!-- Desktop nav (centered) -->
+      <ul class="navbar-nav mb-2 mb-lg-0 gap-1 mt-3 mt-lg-0">
+        <li class="nav-item">
+          <a class="nav-link rounded px-3 py-2 text-secondary" routerLink="/" routerLinkActive="text-white bg-white bg-opacity-10" [routerLinkActiveOptions]="{exact: true}" style="font-size: 0.875rem;">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link rounded px-3 py-2 text-secondary" routerLink="/equipo" routerLinkActive="text-white bg-white bg-opacity-10" style="font-size: 0.875rem;">Equipo</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link rounded px-3 py-2 text-secondary" routerLink="/lineas-investigacion" routerLinkActive="text-white bg-white bg-opacity-10" style="font-size: 0.875rem;">Líneas I+D</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link rounded px-3 py-2 text-secondary" routerLink="/proyectos" routerLinkActive="text-white bg-white bg-opacity-10" style="font-size: 0.875rem;">Proyectos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link rounded px-3 py-2 text-secondary" routerLink="/contacto" routerLinkActive="text-white bg-white bg-opacity-10" style="font-size: 0.875rem;">Contacto</a>
+        </li>
+      </ul>
+      
+      <!-- Admin link (right aligned on desktop) -->
+      <div class="d-flex ms-lg-auto mt-3 mt-lg-0 pb-3 pb-lg-0 border-top border-secondary border-opacity-25 pt-3 pt-lg-0 border-top-0-lg">
+        <a class="btn btn-outline-light border-opacity-25 btn-sm w-100 px-3" routerLink="/login" style="font-size: 0.75rem;">
+          Admin
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

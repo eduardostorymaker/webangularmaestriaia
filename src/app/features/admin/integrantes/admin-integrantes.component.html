@@ -1,0 +1,148 @@
+<div class="container-fluid" style="max-width: 1200px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="fs-4 fw-bold text-white mb-1">Integrantes</h1>
+      <p class="text-secondary small mb-0">{{ profiles().length }} integrante(s) registrado(s).</p>
+    </div>
+    <button class="btn btn-primary btn-sm d-flex align-items-center gap-2" (click)="openCreate()">
+      <i class="bi bi-plus-lg"></i> Nuevo integrante
+    </button>
+  </div>
+
+  <div *ngIf="isLoading()" class="py-5 text-center">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div *ngIf="!isLoading() && profiles().length === 0" class="text-center py-5 bg-card border border-secondary border-opacity-25 rounded-4 mt-4 text-white">
+    <div class="rounded-circle bg-secondary bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
+      <i class="bi bi-people text-secondary fs-3"></i>
+    </div>
+    <h5 class="fw-bold mb-2">No hay integrantes</h5>
+    <p class="text-secondary small mb-4">Agrega el primer integrante del equipo.</p>
+    <button class="btn btn-outline-primary btn-sm" (click)="openCreate()">Agregar</button>
+  </div>
+
+  <div *ngIf="!isLoading() && profiles().length > 0" class="card bg-card border-secondary border-opacity-25 rounded-3 overflow-hidden text-white">
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle mb-0" style="background-color: transparent;">
+        <thead class="border-bottom border-secondary border-opacity-50">
+          <tr>
+            <th class="fw-medium small text-secondary py-3 px-4">Nombre</th>
+            <th class="fw-medium small text-secondary py-3">Especialidad</th>
+            <th class="fw-medium small text-secondary py-3 d-none d-md-table-cell">Rol</th>
+            <th class="fw-medium small text-secondary py-3 d-none d-lg-table-cell">Email</th>
+            <th class="fw-medium small text-secondary py-3 text-end px-4">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let profile of profiles()" class="border-bottom border-secondary border-opacity-25">
+            <td class="px-4 py-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center overflow-hidden shrink-0" style="width: 32px; height: 32px;">
+                  <img *ngIf="profile.photo_url" [src]="profile.photo_url" class="w-100 h-100 object-fit-cover">
+                  <span *ngIf="!profile.photo_url" class="small fw-bold text-primary">{{ getInitials(profile.first_name, profile.last_name) }}</span>
+                </div>
+                <span class="fw-medium small">{{ profile.first_name }} {{ profile.last_name }}</span>
+              </div>
+            </td>
+            <td class="small text-secondary">{{ profile.specialty }}</td>
+            <td class="d-none d-md-table-cell"><span class="badge border border-secondary text-secondary fw-normal bg-transparent">{{ profile.role }}</span></td>
+            <td class="small text-secondary d-none d-lg-table-cell">{{ profile.email }}</td>
+            <td class="px-4 py-3 text-end">
+              <div class="d-flex gap-2 justify-content-end">
+                <button class="btn btn-sm btn-link text-secondary p-0" (click)="openEdit(profile)"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-link text-danger p-0" (click)="deleteProfile(profile)"><i class="bi bi-trash3"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Overlay -->
+<div *ngIf="showModal()" class="position-fixed top-0 start-0 w-100 h-100 z-3 d-flex align-items-center justify-content-center" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
+  <div class="card bg-card border-secondary border-opacity-25 rounded-4 shadow-lg text-white w-100" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+    <div class="card-header border-bottom border-secondary border-opacity-25 bg-transparent p-4 pb-3 d-flex justify-content-between align-items-center sticky-top bg-card z-2">
+      <h5 class="fw-bold mb-0">{{ editingProfile() ? 'Editar integrante' : 'Nuevo integrante' }}</h5>
+      <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+    </div>
+    
+    <div class="card-body p-4">
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="d-flex flex-column gap-4">
+        
+        <!-- Foto -->
+        <div>
+          <label class="form-label small fw-medium text-secondary mb-2">Fotografía</label>
+          <div class="d-flex align-items-start gap-3">
+            <div class="rounded-circle bg-dark border border-secondary border-opacity-50 overflow-hidden d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+              <img *ngIf="photoPreview" [src]="photoPreview" class="w-100 h-100 object-fit-cover">
+              <i *ngIf="!photoPreview" class="bi bi-image text-secondary fs-3"></i>
+            </div>
+            <div class="d-flex flex-column gap-2">
+              <input type="file" #fileInput class="d-none" accept="image/*" (change)="onPhotoSelect($event)">
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="fileInput.click()">
+                  <i class="bi bi-upload me-1"></i> {{ photoPreview ? 'Cambiar' : 'Subir foto' }}
+                </button>
+                <button *ngIf="photoPreview" type="button" class="btn btn-sm btn-link text-danger text-decoration-none" (click)="removePhoto()">Quitar</button>
+              </div>
+              <small class="text-secondary" style="font-size: 0.7rem;">JPG, PNG o WebP. Máximo 5 MB. Se recortará en círculo.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label small fw-medium text-secondary mb-1">Nombre</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="first_name">
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-medium text-secondary mb-1">Apellidos</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="last_name">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Correo electrónico</label>
+            <input type="email" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="email">
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-medium text-secondary mb-1">Carrera</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="career">
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-medium text-secondary mb-1">Especialidad</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="specialty">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Rol</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="role">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Biografía</label>
+            <textarea class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" rows="3" formControlName="biography"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">LinkedIn</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="linkedin">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">GitHub</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="github">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium text-secondary mb-1">Portafolio</label>
+            <input type="text" class="form-control form-control-sm bg-dark text-white border-secondary border-opacity-50" formControlName="portfolio">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-2 pt-3 border-top border-secondary border-opacity-25">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="isSaving() || isUploading()">
+            {{ (isSaving() || isUploading()) ? 'Guardando...' : (editingProfile() ? 'Actualizar' : 'Crear') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

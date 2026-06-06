@@ -1,0 +1,104 @@
+<div class="container-fluid py-4" style="max-width: 1200px;">
+  <div class="mb-4">
+    <h1 class="fs-3 fw-bold text-white mb-1">Dashboard</h1>
+    <p class="text-secondary small">Resumen del portal SKYNET.</p>
+  </div>
+
+  <div *ngIf="isLoading()" class="py-5 text-center">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div *ngIf="!isLoading()" class="row g-4 mb-5">
+    <!-- Integrantes -->
+    <div class="col-sm-6 col-lg-3">
+      <a routerLink="/admin/integrantes" class="text-decoration-none">
+        <div class="card bg-card border-secondary border-opacity-25 card-hover text-white h-100">
+          <div class="card-body p-4">
+            <div class="rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 d-flex align-items-center justify-content-center mb-3" style="width: 40px; height: 40px;">
+              <i class="bi bi-people-fill text-primary"></i>
+            </div>
+            <h2 class="display-6 fw-bold mb-1">{{ stats().profiles }}</h2>
+            <p class="text-secondary small mb-0">Integrantes</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Proyectos -->
+    <div class="col-sm-6 col-lg-3">
+      <a routerLink="/admin/proyectos" class="text-decoration-none">
+        <div class="card bg-card border-secondary border-opacity-25 card-hover text-white h-100">
+          <div class="card-body p-4">
+            <div class="rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25 d-flex align-items-center justify-content-center mb-3" style="width: 40px; height: 40px;">
+              <i class="bi bi-folder2-open text-success"></i>
+            </div>
+            <h2 class="display-6 fw-bold mb-1">{{ stats().projects }}</h2>
+            <p class="text-secondary small mb-0">Proyectos</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Líneas I+D -->
+    <div class="col-sm-6 col-lg-3">
+      <a routerLink="/admin/lineas" class="text-decoration-none">
+        <div class="card bg-card border-secondary border-opacity-25 card-hover text-white h-100">
+          <div class="card-body p-4">
+            <div class="rounded-3 bg-info bg-opacity-10 border border-info border-opacity-25 d-flex align-items-center justify-content-center mb-3" style="width: 40px; height: 40px;">
+              <i class="bi bi-bezier2 text-info"></i>
+            </div>
+            <h2 class="display-6 fw-bold mb-1">{{ stats().lines }}</h2>
+            <p class="text-secondary small mb-0">Líneas I+D</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Mensajes -->
+    <div class="col-sm-6 col-lg-3">
+      <a routerLink="/admin/contacto" class="text-decoration-none">
+        <div class="card bg-card border-secondary border-opacity-25 card-hover text-white h-100">
+          <div class="card-body p-4">
+            <div class="rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25 d-flex align-items-center justify-content-center mb-3" style="width: 40px; height: 40px;">
+              <i class="bi bi-chat-left-text-fill text-warning"></i>
+            </div>
+            <h2 class="display-6 fw-bold mb-1">{{ stats().messages }}</h2>
+            <p class="text-secondary small mb-0">Mensajes</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Acciones rápidas -->
+  <div *ngIf="!isLoading()">
+    <h2 class="fs-5 fw-bold text-white mb-3">Acciones rápidas</h2>
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-4">
+        <a routerLink="/admin/integrantes" class="btn btn-outline-secondary w-100 text-start d-flex align-items-center gap-3 py-3 border-opacity-25">
+          <i class="bi bi-people"></i> Añadir integrante
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <a routerLink="/admin/proyectos" class="btn btn-outline-secondary w-100 text-start d-flex align-items-center gap-3 py-3 border-opacity-25">
+          <i class="bi bi-folder2-open"></i> Añadir proyecto
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <a routerLink="/admin/lineas" class="btn btn-outline-secondary w-100 text-start d-flex align-items-center gap-3 py-3 border-opacity-25">
+          <i class="bi bi-bezier2"></i> Añadir línea I+D
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <a routerLink="/admin/contacto" class="btn btn-outline-secondary w-100 text-start d-flex align-items-center gap-3 py-3 border-opacity-25">
+          <i class="bi bi-chat-left-text"></i> Ver mensajes
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <a routerLink="/admin/configuracion" class="btn btn-outline-secondary w-100 text-start d-flex align-items-center gap-3 py-3 border-opacity-25">
+          <i class="bi bi-gear"></i> Configuración del sitio
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
